@@ -8,18 +8,24 @@ dotenv.config();
 
 const app = express();
 
+app.use(cors());
 app.use(express.json());
 
+app.get("/", (req, res) => {
+    res.send("API is running");
+});
+
 app.use("/api/products", productRoutes);
-app.use(cors());
+
+const PORT = process.env.PORT || 4012;
 
 mongoose
-  .connect(process.env.DATABASE_URL)
-  .then(() => {
-    console.log("Database Connected");
+    .connect(process.env.DATABASE_URL)
+    .then(() => {
+        console.log("Database Connected");
 
-    app.listen(process.env.PORT, () => {
-      console.log("Server is up and running");
-    });
-  })
-  .catch((err) => console.log(err));
+        app.listen(PORT, () => {
+            console.log(`Server running on port ${PORT}`);
+        });
+    })
+    .catch((err) => console.log(err));
